@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-11T11:00:30Z",
-  "snapshotDate": "2026-12-11",
+  "updatedAt": "2026-12-14T09:37:36Z",
+  "snapshotDate": "2026-12-14",
   "source": "https://www.sejong.ac.kr/kor/unilife/cafeteria-info.do",
   "restaurants": [
     {
@@ -39,40 +39,6 @@
     }
   ],
   "daily": [
-    {
-      "restaurant": "gyejeol",
-      "date": "2026-12-11",
-      "meal": "중식",
-      "items": [
-        "근대된장국",
-        "돼지갈비찜",
-        "단호박튀김",
-        "청포묵김가루무침",
-        "미역줄기맛살볶음",
-        "무생채",
-        "시금치무침",
-        "콩자반",
-        "배추김치"
-      ],
-      "price": 7000
-    },
-    {
-      "restaurant": "gyejeol",
-      "date": "2026-12-11",
-      "meal": "석식",
-      "items": [
-        "근대된장국",
-        "함박스테이크조림",
-        "연두부&양념장",
-        "연근조림",
-        "미역줄기맛살볶음",
-        "무생채",
-        "시금치무침",
-        "콩자반",
-        "배추김치"
-      ],
-      "price": 7000
-    },
     {
       "restaurant": "gyejeol",
       "date": "2026-12-14",
