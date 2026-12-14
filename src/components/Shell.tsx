@@ -15,7 +15,7 @@ export function Shell({ children, screen }: { children: ReactNode; screen: strin
   return <div className={s.shell}>
     <header className={s.header}>
       <span><Image src={mark} width={35} height={35} alt="" priority />쉬운생활</span>
-      <span>합성 자료 데모</span>
+      <span>연습용</span>
     </header>
     <main ref={main} className={s.main}>{children}</main>
   </div>;

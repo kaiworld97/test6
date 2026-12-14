@@ -36,7 +36,7 @@ async function metrics(page: Page) {
   });
 }
 
-for (const [width, zoom] of [[320, 1], [390, 1], [768, 1], [640, 2]]) {
+for (const [width, zoom] of [[320, 1], [375, 1], [390, 1], [768, 1], [640, 2]]) {
   test("TC-10 layout at " + width + "px, document zoom " + zoom * 100 + "%", async ({ page }, info) => {
     await page.setViewportSize({ width, height: 844 });
     await open(page);

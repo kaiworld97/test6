@@ -28,6 +28,7 @@ export async function finish(page: Page) {
 }
 
 export async function noResult(page: Page) {
+  await expect(page.getByRole("region", { name: "세 줄 요약" })).toHaveCount(0);
   await expect(page.getByText("해설 예시가 준비됐어요")).toHaveCount(0);
   await expect(page.getByText("원문 근거 보기")).toHaveCount(0);
 }

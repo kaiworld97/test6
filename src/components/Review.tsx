@@ -1,6 +1,7 @@
 import { fields, fieldKeys } from "../domain/documents";
 import type { View } from "../domain/session";
 import { Icon } from "./Artwork";
+import { CopyQuestions } from "./Questions";
 import { Button, Title } from "./Shell";
 import type { Send } from "./useSession";
 import s from "./ui.module.css";
@@ -21,6 +22,12 @@ export function Review({ view, send }: { view: Extract<View, { screen: "READY" |
       <Button variant="primary" onClick={() => send({ type: "BACK" })}><Icon name="back" />해설로 돌아가기</Button>
     </> : <>
       <Title>해설 예시가 준비됐어요</Title>
+      <section className={s.brief} aria-label="세 줄 요약">
+        <h2><Icon name="check" />예제 원문과 일치해요</h2>
+        <p>{view.fields.audience.text}</p>
+        <p><strong>{view.fields.deadline.text}</strong></p>
+        <p>{view.fields.action.text}</p>
+      </section>
       <p className={s.muted}>가상 안내문으로 미리 만든 해설이에요. 각 항목을 눌러 원문과 비교해 보세요.</p>
       <div className={s.fields}>
         {fieldKeys.map(field => <button key={field} className={s.field} onClick={() => send({ type: "EVIDENCE", field })}>
@@ -33,6 +40,7 @@ export function Review({ view, send }: { view: Extract<View, { screen: "READY" |
     <div className={s.actions}>
       <Button variant={selected ? "secondary" : "primary"} onClick={() => send({ type: "FINISH" })}>안내문 확인 마치기</Button>
       <Button onClick={() => send({ type: "HELP" })}>확인이 더 필요해요</Button>
+      {!selected && <CopyQuestions />}
       <Button variant="plain" onClick={() => send({ type: "REPORT" })}>내용이 다른 것 같아요</Button>
     </div>
   </>;

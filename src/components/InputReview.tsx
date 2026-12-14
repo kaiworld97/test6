@@ -87,6 +87,10 @@ export function InputReview({ input, send }: Props) {
         type: "SUBMIT", requestId: crypto.randomUUID(), attemptId: crypto.randomUUID(),
       })}>2. 안내문 확인하기</Button>
     </div>}
+    {input.method === "practice" && <Button pressed={input.scenario === "TRANSIENT_FAILURE"} onClick={() => send({
+      type: "EXAMPLE", scenario: input.scenario === "TRANSIENT_FAILURE" ? "NORMAL" : "TRANSIENT_FAILURE",
+      revision: crypto.randomUUID(),
+    })}>{input.scenario === "TRANSIENT_FAILURE" ? "정상 예제로 돌아가기" : "연결 오류 체험하기"}</Button>}
     <Button variant="plain" onClick={() => send({ type: "BACK" })}><Icon name="back" />처음으로 돌아가기</Button>
   </>;
 }

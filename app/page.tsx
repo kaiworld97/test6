@@ -1,11 +1,30 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Button, choose, Home, Shell, Title } from "../src/components/Shell";
 import { InputReview } from "../src/components/InputReview";
 import { Review } from "../src/components/Review";
 import { Help, Recovery } from "../src/components/Recovery";
 import { useSession } from "../src/components/useSession";
 import s from "../src/components/ui.module.css";
+
+const steps = ["입력 확인 중", "원문 대조 중", "확인 내용 정리 중"];
+
+function PracticeSteps({ retry }: { retry: boolean }) {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const second = window.setTimeout(() => setIndex(1), 800);
+    const third = window.setTimeout(() => setIndex(2), 1600);
+    return () => {
+      window.clearTimeout(second);
+      window.clearTimeout(third);
+    };
+  }, []);
+  return <>
+    <span className={s.spinner} aria-hidden="true" />
+    <span>{retry ? "마지막 재시도" : "연습용"} · {index + 1}/{steps.length} {steps[index]}</span>
+  </>;
+}
 
 function Screen({ view, send }: ReturnType<typeof useSession>) {
   switch (view.screen) {
@@ -16,8 +35,7 @@ function Screen({ view, send }: ReturnType<typeof useSession>) {
       const waiting = view.screen === "REVIEW_PENDING";
       return <>
         <div className={s.status} role="status" aria-live="polite">
-          {!waiting && <span className={s.spinner} aria-hidden="true" />}
-          {waiting ? "연습용 · 승인 대기" : view.attempt.retriesUsed ? "연습용 · 마지막 재시도 중" : "연습용 · 확인 중"}
+          {waiting ? "연습용 · 승인 대기" : <PracticeSteps key={view.attempt.attemptId} retry={!!view.attempt.retriesUsed} />}
         </div>
         <Title>{waiting ? "승인을 기다리고 있어요" : "안내문을 확인하고 있어요"}</Title>
         <div className={s.card}>

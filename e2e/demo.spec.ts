@@ -3,10 +3,60 @@ import { results } from "../fixtures/expected-results.json";
 import { documents } from "../fixtures/documents.json";
 import { button, click, example, finish, heading, noResult, open, submit } from "./steps";
 
+test("practice error shortcut resets consent, three stages and one recovery", async ({ page }) => {
+  await open(page);
+  await example(page);
+  await click(page, "1. 연습 자료 확인하기");
+  await click(page, "연결 오류 체험하기");
+  await expect(page.getByLabel("연습용 예제")).toHaveValue("TRANSIENT_FAILURE");
+  await submit(page);
+  const progressing = page.getByRole("status");
+  await expect(progressing).toContainText("1/3 입력 확인 중");
+  await page.clock.runFor(820);
+  await expect(progressing).toContainText("2/3 원문 대조 중");
+  await page.clock.runFor(810);
+  await expect(progressing).toContainText("3/3 확인 내용 정리 중");
+  await noResult(page);
+  await page.clock.fastForward(1000);
+  await click(page, "다시 시도하기 (1회 남음)");
+  await expect(progressing).toContainText("마지막 재시도 · 1/3");
+  await page.clock.fastForward(2600);
+  const summary = page.getByRole("region", { name: "세 줄 요약" });
+  await expect(summary.locator("p")).toHaveText(["65세 이상 지역 주민", "2026년 12월 10일까지", "신분증을 가지고 주민센터에 방문"]);
+});
+
+test("copy only generic questions, clear toast and offer manual fallback", async ({ page }) => {
+  await page.addInitScript(() => {
+    let copied = "";
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async (value: string) => { copied = value; }, readText: async () => copied },
+    });
+  });
+  await open(page);
+  await example(page);
+  await submit(page);
+  await page.clock.fastForward(2600);
+  await click(page, "기관에 물어볼 질문 복사하기");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "누가 대상인가요?\n정확한 마감일은 언제인가요?\n무엇을 준비하고 어디로 가야 하나요?");
+  await expect(page.getByRole("status")).toHaveText("질문 3개를 복사했어요.");
+  await page.clock.fastForward(2000);
+  await expect(page.getByRole("status")).toBeEmpty();
+  await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { value: undefined }); });
+  await click(page, "기관에 물어볼 질문 복사하기");
+  const fallback = page.getByRole("main").getByRole("alert");
+  await expect(fallback).toContainText("정확한 마감일은 언제인가요?");
+  await finish(page);
+  await expect(fallback).toHaveCount(0);
+});
+
 test("TC-01/03/06 presentation with real time, four answers, deadline and date hold", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", e => errors.push(e.message));
   await open(page, false);
+  const practiceLabel = page.getByRole("banner").getByText("연습용", { exact: true });
+  await expect(practiceLabel).toBeVisible();
   const capture = async (name: string) => {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: info.outputPath(name + ".png"), fullPage: true });
@@ -26,6 +76,7 @@ test("TC-01/03/06 presentation with real time, four answers, deadline and date h
   await noResult(page);
   await capture("processing");
   await expect(heading(page, "해설 예시가 준비됐어요")).toBeFocused();
+  await expect(practiceLabel).toBeVisible();
   await capture("ready");
   for (const [key, value] of Object.entries(results["SYN-01"].fields)) {
     await page.getByRole("button").filter({ hasText: value.text }).click();

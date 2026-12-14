@@ -1,6 +1,7 @@
 import { errors, practiceText } from "../domain/documents";
 import type { View } from "../domain/session";
 import { Button, choose, Title } from "./Shell";
+import { CopyQuestions, questions } from "./Questions";
 import type { Send } from "./useSession";
 import s from "./ui.module.css";
 
@@ -51,11 +52,8 @@ export function Help({ fromHome, send }: { fromHome: boolean; send: Send }) {
     <section className={s.card}>
       <h2>안내문을 보낸 기관에 물어보세요</h2>
       <p>평소 이용하던 공식 홈페이지나 대표번호, 방문 창구를 이용하세요. 출처를 모르는 문자 속 링크나 연락처는 이용하지 마세요.</p>
-      <ol>
-        <li>누가 대상인가요?</li>
-        <li>정확한 마감일은 언제인가요?</li>
-        <li>무엇을 준비하고 어디로 가야 하나요?</li>
-      </ol>
+      <ol>{questions.map(question => <li key={question}>{question}</li>)}</ol>
+      <CopyQuestions listed />
     </section>
     <p className={s.muted}>이 데모는 미리 작성한 가상 예제를 사용해요. 실제 AI 분석이나 사람의 검수는 진행하지 않아요.</p>
     <Button variant="primary" onClick={() => send({ type: "BACK" })}>이전 화면으로 돌아가기</Button>

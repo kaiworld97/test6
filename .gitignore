@@ -16,7 +16,8 @@ next-env.d.ts
 /AGENTS.md
 /PRESENTATION_CUE.md
 /START_CODEX.md
-/docs/
+/docs/*
+!/docs/sources.md
 /figma/
 /openspec/
 /contracts/future-api.openapi.yaml

@@ -81,6 +81,20 @@
 .source { white-space: pre-line; line-height: 1.78; }
 .source mark { text-decoration: underline 2px; text-underline-offset: .17em; background: #ffe69c; color: var(--ink); font-weight: 750; }
 .status { color: var(--dark); font-weight: 700; background: var(--tint); }
+.brief { display: grid; gap: 4px; padding: 16px; background: var(--tint); border-radius: 12px; }
+.brief h2 { display: flex; gap: 6px; align-items: center; color: var(--dark); font-size: 1rem; margin-bottom: 5px; }
+.brief strong { color: var(--dark); }
+.toast {
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(90%, 390px);
+  text-align: center;
+  pointer-events: none;
+}
+.toast:not(:empty) { border-radius: 12px; padding: 14px; background: var(--dark); color: white; }
 .alert span { font-weight: 720; color: var(--gold); }
 .warning { color: var(--gold); background: var(--cream); border-color: #ecd1a3; }
 .warning p { margin-top: 10px; }
