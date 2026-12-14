@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel/
+.dev.vars*
+*.log
+
+# Local planning documents, handoff materials and verification records
+/README.local.md
+/AGENTS.md
+/PRESENTATION_CUE.md
+/START_CODEX.md
+/docs/
+/figma/
+/openspec/
+/contracts/future-api.openapi.yaml
+/tests/

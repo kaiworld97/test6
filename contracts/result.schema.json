@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:easy-life:result:v1",
+  "title": "Trusted normalized demo result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "fields",
+    "reason_codes",
+    "review_status",
+    "safe_next"
+  ],
+  "properties": {
+    "decision": {
+      "enum": [
+        "READY",
+        "HOLD",
+        "REJECT"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purpose",
+        "audience",
+        "deadline",
+        "action"
+      ],
+      "properties": {
+        "purpose": {
+          "$ref": "#/$defs/field"
+        },
+        "audience": {
+          "$ref": "#/$defs/field"
+        },
+        "deadline": {
+          "$ref": "#/$defs/field"
+        },
+        "action": {
+          "$ref": "#/$defs/field"
+        }
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "INVALID_INPUT",
+          "UNSUPPORTED",
+          "MISSING_REFERENCE_DATE",
+          "EVIDENCE_MISMATCH",
+          "RISK",
+          "REVIEW_REQUIRED",
+          "PROCESS_FAILED",
+          "TIMEOUT",
+          "NETWORK",
+          "EXPIRED",
+          "CANCELLED"
+        ]
+      }
+    },
+    "review_status": {
+      "enum": [
+        "approved",
+        "pending",
+        "rejected"
+      ]
+    },
+    "safe_next": {
+      "enum": [
+        "REVIEW_SOURCE",
+        "OFFICIAL_CHECK",
+        "RETRY_INPUT",
+        "FINISH",
+        "WAIT"
+      ]
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "evidence",
+        "status"
+      ],
+      "properties": {
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "not_stated",
+            "needs_confirmation"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "text": {
+                "type": "null"
+              },
+              "evidence": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "READY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review_status": {
+            "const": "approved"
+          },
+          "reason_codes": {
+            "maxItems": 0
+          },
+          "safe_next": {
+            "const": "REVIEW_SOURCE"
+          },
+          "fields": {
+            "properties": {
+              "purpose": {
+                "properties": {
+                  "status": {
+                    "const": "verified"
+                  }
+                }
+              },
+              "audience": {
+                "properties": {
+                  "status": {
+                    "const": "verified"
+                  }
+                }
+              },
+              "deadline": {
+                "properties": {
+                  "status": {
+                    "const": "verified"
+                  }
+                }
+              },
+              "action": {
+                "properties": {
+                  "status": {
+                    "const": "verified"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "review_status": {
+            "enum": [
+              "pending",
+              "rejected"
+            ]
+          },
+          "reason_codes": {
+            "minItems": 1
+          },
+          "fields": {
+            "properties": {
+              "purpose": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "not_stated",
+                      "needs_confirmation"
+                    ]
+                  },
+                  "text": {
+                    "type": "null"
+                  },
+                  "evidence": {
+                    "type": "null"
+                  }
+                }
+              },
+              "audience": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "not_stated",
+                      "needs_confirmation"
+                    ]
+                  },
+                  "text": {
+                    "type": "null"
+                  },
+                  "evidence": {
+                    "type": "null"
+                  }
+                }
+              },
+              "deadline": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "not_stated",
+                      "needs_confirmation"
+                    ]
+                  },
+                  "text": {
+                    "type": "null"
+                  },
+                  "evidence": {
+                    "type": "null"
+                  }
+                }
+              },
+              "action": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "not_stated",
+                      "needs_confirmation"
+                    ]
+                  },
+                  "text": {
+                    "type": "null"
+                  },
+                  "evidence": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "safe_next": {
+            "enum": [
+              "OFFICIAL_CHECK",
+              "RETRY_INPUT",
+              "FINISH",
+              "WAIT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "pending"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "const": "HOLD"
+          },
+          "safe_next": {
+            "const": "WAIT"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "safe_next": {
+            "not": {
+              "const": "WAIT"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

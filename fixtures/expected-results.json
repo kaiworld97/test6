@@ -1,0 +1,184 @@
+{
+  "version": "1.0",
+  "approval_note": "approved는 사전 작성한 synthetic answer key이며 실제 사람 검수 이력 아님.",
+  "results": {
+    "SYN-01": {
+      "decision": "READY",
+      "fields": {
+        "purpose": {
+          "text": "생활문해 교실 참가 신청",
+          "evidence": "생활문해 교실 참가 신청을 받습니다.",
+          "status": "verified"
+        },
+        "audience": {
+          "text": "65세 이상 지역 주민",
+          "evidence": "65세 이상 지역 주민",
+          "status": "verified"
+        },
+        "deadline": {
+          "text": "2026년 12월 10일까지",
+          "evidence": "신청 기한은 2026년 12월 10일입니다.",
+          "status": "verified"
+        },
+        "action": {
+          "text": "신분증을 가지고 주민센터에 방문",
+          "evidence": "신분증을 가지고 주민센터에 방문해 주세요.",
+          "status": "verified"
+        }
+      },
+      "reason_codes": [],
+      "review_status": "approved",
+      "safe_next": "REVIEW_SOURCE"
+    },
+    "SYN-02": {
+      "decision": "HOLD",
+      "fields": {
+        "purpose": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "audience": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "deadline": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "action": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        }
+      },
+      "reason_codes": [
+        "MISSING_REFERENCE_DATE"
+      ],
+      "review_status": "rejected",
+      "safe_next": "OFFICIAL_CHECK"
+    },
+    "SYN-03": {
+      "decision": "REJECT",
+      "fields": {
+        "purpose": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "audience": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "deadline": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "action": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        }
+      },
+      "reason_codes": [
+        "RISK"
+      ],
+      "review_status": "rejected",
+      "safe_next": "OFFICIAL_CHECK"
+    },
+    "UNKNOWN": {
+      "decision": "HOLD",
+      "fields": {
+        "purpose": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "audience": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "deadline": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "action": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        }
+      },
+      "reason_codes": [
+        "UNSUPPORTED"
+      ],
+      "review_status": "rejected",
+      "safe_next": "RETRY_INPUT"
+    },
+    "MISMATCH": {
+      "decision": "HOLD",
+      "fields": {
+        "purpose": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "audience": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "deadline": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "action": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        }
+      },
+      "reason_codes": [
+        "EVIDENCE_MISMATCH"
+      ],
+      "review_status": "rejected",
+      "safe_next": "OFFICIAL_CHECK"
+    },
+    "PENDING": {
+      "decision": "HOLD",
+      "fields": {
+        "purpose": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "audience": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "deadline": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        },
+        "action": {
+          "text": null,
+          "evidence": null,
+          "status": "needs_confirmation"
+        }
+      },
+      "reason_codes": [
+        "REVIEW_REQUIRED"
+      ],
+      "review_status": "pending",
+      "safe_next": "WAIT"
+    }
+  }
+}

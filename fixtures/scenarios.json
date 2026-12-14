@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "mockDelayMs": 2500,
+  "machineTimeoutMs": 30000,
+  "maxRetry": 1,
+  "idleExpiryMs": 900000,
+  "absoluteExpiryMs": 1800000,
+  "scenarios": [
+    {
+      "id": "NORMAL",
+      "fixtureId": "SYN-01",
+      "behavior": "approved fixture after mock delay",
+      "expectedState": "READY",
+      "expectedAfterExplicitRetry": "READY"
+    },
+    {
+      "id": "AMBIGUOUS_DATE",
+      "fixtureId": "SYN-02",
+      "behavior": "no reference date",
+      "expectedState": "HOLD",
+      "expectedAfterExplicitRetry": "HOLD"
+    },
+    {
+      "id": "RISK",
+      "fixtureId": "SYN-03",
+      "behavior": "reject risk at precheck",
+      "expectedState": "HOLD",
+      "expectedAfterExplicitRetry": "HOLD"
+    },
+    {
+      "id": "TRANSIENT_FAILURE",
+      "fixtureId": "SYN-01",
+      "behavior": "first transient failure, then explicit retry succeeds",
+      "expectedState": "ERROR_RETRYABLE",
+      "expectedAfterExplicitRetry": "READY"
+    },
+    {
+      "id": "FAIL_TWICE",
+      "fixtureId": "SYN-01",
+      "behavior": "both attempts fail, no third attempt",
+      "expectedState": "ERROR_RETRYABLE",
+      "expectedAfterExplicitRetry": "ERROR_RETRYABLE"
+    },
+    {
+      "id": "TIMEOUT",
+      "fixtureId": "SYN-01",
+      "behavior": "fake timer beyond 30s; late attempt ignored",
+      "expectedState": "ERROR_RETRYABLE",
+      "expectedAfterExplicitRetry": "ERROR_RETRYABLE"
+    },
+    {
+      "id": "LATE_AFTER_CANCEL",
+      "fixtureId": "SYN-01",
+      "behavior": "cancel before late completion",
+      "expectedState": "CANCELLED",
+      "expectedAfterExplicitRetry": "CANCELLED"
+    },
+    {
+      "id": "MISMATCH",
+      "fixtureId": "SYN-01",
+      "behavior": "tamper result text or evidence, must fail semantic guard",
+      "expectedState": "HOLD",
+      "expectedAfterExplicitRetry": "HOLD"
+    },
+    {
+      "id": "PENDING",
+      "fixtureId": "SYN-01",
+      "behavior": "review pending forever until cancel/expire; no automatic approval",
+      "expectedState": "REVIEW_PENDING",
+      "expectedAfterExplicitRetry": "REVIEW_PENDING"
+    },
+    {
+      "id": "UNKNOWN",
+      "fixtureId": null,
+      "behavior": "non-matching text/file must not receive normal fixture",
+      "expectedState": "HOLD",
+      "expectedAfterExplicitRetry": "HOLD"
+    }
+  ]
+}
