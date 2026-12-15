@@ -1,0 +1,36 @@
+<main class="wrap product">
+  <a class="link back-link" href="../?category={{category}}#shop">← {{categoryName}} 상품 보기</a>
+  <div class="detail">
+    <img class="product-photo" src="../assets/{{slug}}.webp" alt="{{name}} 패키지" width="360" height="360">
+    <div class="detail-info">
+      <p class="muted">{{summary}}</p>
+      <h1>{{name}}</h1>
+      <p>{{description}}</p>
+      <strong>{{priceText}}</strong>
+      <div class="product-actions"><button class="primary" id="add-top" data-add="{{id}}">장바구니 담기</button><button class="secondary" data-cart>장바구니 보기</button></div>
+    </div>
+  </div>
+
+  <nav class="detail-jumps" aria-label="상품 상세 목차">
+    <a href="#story">제품 이야기</a><a href="#ritual">사용법</a><a href="#questions">자주 묻는 질문</a>
+  </nav>
+  <section class="detail-story" id="story" aria-labelledby="story-title">
+    <div class="story-copy"><p class="eyebrow">PRODUCT NOTES</p><h2 id="story-title">{{storyTitle}}</h2><p>{{story}}</p></div>
+    <figure><img loading="lazy" src="../assets/{{slug}}.webp" alt="{{name}} 용기" width="360" height="360"><figcaption>{{name}} <span>{{size}}</span></figcaption></figure>
+  </section>
+  <section class="detail-ritual" id="ritual" aria-labelledby="ritual-title">
+    <p class="eyebrow">DAILY RITUAL</p><h2 id="ritual-title">이렇게 사용해요</h2><ol>
+{{steps}}
+    </ol>
+  </section>
+  <section class="detail-faq" id="questions" aria-labelledby="faq-title">
+    <div><p class="eyebrow">PRODUCT GUIDE</p><h2 id="faq-title">자주 묻는 질문</h2></div>
+    <div><details><summary id="faq-choice">{{question}}</summary><p>{{answer}}</p></details>
+    <details><summary id="faq-size">한 개의 용량은 얼마인가요?</summary><p>{{name}} 한 개는 {{size}}예요. 실습몰 표시 가격은 {{priceText}}이에요.</p></details></div>
+  </section>
+  <section class="companion" aria-labelledby="pair-title">
+    <div><p class="eyebrow">ON THE SHELF</p><h2 id="pair-title">함께 살펴볼 제품</h2></div>
+    <a id="compare-product" href="{{relatedSlug}}.html"><img loading="lazy" src="../assets/{{relatedSlug}}.webp" alt="" width="96" height="96"><span>{{relatedName}}</span><span aria-hidden="true">→</span></a>
+  </section>
+  <div class="detail-order"><div><p class="eyebrow">{{summary}}</p><h2>{{name}}</h2><p>{{size}} · {{priceText}}</p></div><button class="primary" id="add-bottom" data-add="{{id}}">장바구니 담기</button></div>
+</main>

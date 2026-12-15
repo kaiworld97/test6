@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- 여기에 GTM의 head용 코드를 붙여 넣어요 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{metadata}}
+<title>{{title}}</title>
+<link rel="stylesheet" href="{{root}}shop.css">
+{{scripts}}
+</head>
+<body{{bodyAttributes}}>
+<!-- 여기에 GTM의 body용 코드를 붙여 넣어요 -->
+<div class="top">교육용 모의 스토어 · 실제 주문·결제 없음</div>
+<header class="head" id="top"><div class="wrap head-inner">
+  <a class="brand" href="{{homeLink}}" aria-label="AIMtoLUV 홈">AIM<span>to</span>LUV</a>
+  {{navigation}}
+  <div class="actions"><button id="member">모의 회원가입</button><button id="cart">장바구니<span class="count" id="cart-count">0</span></button></div>
+</div></header>
+{{content}}
+<footer><div class="wrap footer-row"><div><a class="brand" href="{{homeLink}}">AIM<span>to</span>LUV</a><p>교육용 모의 스토어 · 실제 주문·결제 없음<br>상품, 가격, 패키지는 모두 가상의 실습 자료입니다.</p></div></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="panel" aria-labelledby="panel-title"><div class="dialog-content" id="panel-content"></div></dialog>
+</body>
+</html>

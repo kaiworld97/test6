@@ -1,0 +1,53 @@
+<main>
+  <section class="hero" aria-labelledby="hero-title"><div class="wrap hero-inner">
+    <div class="hero-copy"><p class="eyebrow">THE DAILY BEAUTY EDIT</p><h1 id="hero-title">Daily<br><em>rituals.</em></h1><p>나를 돌보는 매일의 감각.<br>세이지 샴푸부터 로즈 틴트까지, 내 취향으로 고르는 뷰티 루틴.</p><button class="primary" data-nav="all">상품 둘러보기 →</button></div>
+    <div class="stage"><img src="assets/campaign.webp" alt="로즈빛 스튜디오에 놓인 세이지 샴푸와 오트 크림, 로즈 틴트" fetchpriority="high"></div>
+  </div></section>
+  <section class="routine" id="routine" aria-labelledby="routine-title"><div class="wrap routine-layout">
+    <div class="routine-intro"><p class="eyebrow">ROUTINE FINDER</p><h2 id="routine-title">나에게 맞는<br>뷰티 루틴 찾기</h2><p>두 가지를 선택하면 어울리는 가상 상품을 소개해 드려요.</p><p class="routine-note">교육용 추천 시뮬레이션이에요. 선택한 조건에 따라 미리 정한 결과를 보여 주며 실제 AI를 호출하지 않아요.</p><button class="primary" id="routine-start" type="button">추천 체험 시작하기 →</button></div>
+    <div class="routine-card" id="routine-card" hidden>
+      <form id="routine-form"><fieldset><legend>1. 어떤 제품을 찾고 있나요?</legend><div class="routine-options"><label><input type="radio" name="category" value="hair" required> 헤어</label><label><input type="radio" name="category" value="skin"> 스킨</label><label><input type="radio" name="category" value="makeup"> 메이크업</label></div></fieldset>
+      <fieldset><legend>2. 어떤 느낌을 원하나요?</legend><div class="routine-options"><label><input type="radio" name="preference" value="light" required> 가볍고 산뜻하게</label><label><input type="radio" name="preference" value="soft"> 부드럽고 편안하게</label></div></fieldset>
+      <button class="primary" type="submit">추천 결과 보기</button></form>
+      <div id="routine-result" class="routine-result" aria-live="polite" hidden></div>
+    </div>
+  </div></section>
+  <section class="wrap shop" id="shop" aria-labelledby="shop-title">
+    <div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2 id="shop-title" tabindex="-1">전체 상품</h2></div><p class="count-label" id="result-count" role="status">12개 상품</p></div>
+    <div class="filters"><div id="categories" class="chips" role="group" aria-label="카테고리"></div><div id="audiences" class="chips" role="group" aria-label="사용 대상"></div></div>
+    <div class="sub-filters"><div id="subcategories" class="chips" role="group" aria-label="세부 카테고리" hidden></div><div class="fields"><input id="search" type="search" aria-label="상품 검색" placeholder="상품 검색"><select id="sort" aria-label="상품 정렬"><option value="featured">추천순</option><option value="low">가격 낮은 순</option><option value="high">가격 높은 순</option></select></div></div>
+    <div class="grid" id="products">
+<article class="card" data-card="S03">
+        <a class="preview" href="products/s03.html" data-select="S03" data-index="1" aria-label="오트 배리어 크림 상세 보기"><img class="product-photo" src="assets/s03.webp" alt="오트 배리어 크림 패키지" width="360" height="360" loading="lazy"></a>
+        <div class="card-info"><p class="card-meta">스킨 / 보습 · 공용</p><h3><a href="products/s03.html" data-select="S03" data-index="1">오트 배리어 크림</a></h3><p class="tagline">오트 컬러의 촉촉한 데일리 크림.</p>
+        <div class="price-row"><strong>24,000원</strong><button class="add" data-add="S03" aria-label="오트 배리어 크림 장바구니 담기">담기</button></div></div>
+      </article>
+<article class="card" data-card="H03">
+        <a class="preview" href="products/h03.html" data-select="H03" data-index="3" aria-label="클레이 매트 왁스 상세 보기"><img class="product-photo" src="assets/h03.webp" alt="클레이 매트 왁스 패키지" width="360" height="360" loading="lazy"></a>
+        <div class="card-info"><p class="card-meta">헤어 / 스타일링 · 남성용</p><h3><a href="products/h03.html" data-select="H03" data-index="3">클레이 매트 왁스</a></h3><p class="tagline">광택을 줄인 매트 스타일링 왁스.</p>
+        <div class="price-row"><strong>16,000원</strong><button class="add" data-add="H03" aria-label="클레이 매트 왁스 장바구니 담기">담기</button></div></div>
+      </article>
+<article class="card" data-card="H04">
+        <a class="preview" href="products/h04.html" data-select="H04" data-index="5" aria-label="에어리 웨이브 미스트 상세 보기"><img class="product-photo" src="assets/h04.webp" alt="에어리 웨이브 미스트 패키지" width="360" height="360" loading="lazy"></a>
+        <div class="card-info"><p class="card-meta">헤어 / 스타일링 · 여성용</p><h3><a href="products/h04.html" data-select="H04" data-index="5">에어리 웨이브 미스트</a></h3><p class="tagline">가볍게 분사하는 웨이브 미스트.</p>
+        <div class="price-row"><strong>18,000원</strong><button class="add" data-add="H04" aria-label="에어리 웨이브 미스트 장바구니 담기">담기</button></div></div>
+      </article>
+<article class="card" data-card="S02">
+        <a class="preview" href="products/s02.html" data-select="S02" data-index="7" aria-label="밀크 드롭 클렌징 밤 상세 보기"><img class="product-photo" src="assets/s02.webp" alt="밀크 드롭 클렌징 밤 패키지" width="360" height="360" loading="lazy"></a>
+        <div class="card-info"><p class="card-meta">스킨 / 클렌징 · 여성용</p><h3><a href="products/s02.html" data-select="S02" data-index="7">밀크 드롭 클렌징 밤</a></h3><p class="tagline">부드럽게 녹는 밀크 컬러 클렌징 밤.</p>
+        <div class="price-row"><strong>23,000원</strong><button class="add" data-add="S02" aria-label="밀크 드롭 클렌징 밤 장바구니 담기">담기</button></div></div>
+      </article>
+<article class="card" data-card="M01">
+        <a class="preview" href="products/m01.html" data-select="M01" data-index="9" aria-label="소프트 포커스 베이스 상세 보기"><img class="product-photo" src="assets/m01.webp" alt="소프트 포커스 베이스 패키지" width="360" height="360" loading="lazy"></a>
+        <div class="card-info"><p class="card-meta">메이크업 / 베이스 · 공용</p><h3><a href="products/m01.html" data-select="M01" data-index="9">소프트 포커스 베이스</a></h3><p class="tagline">얇게 펴 바르는 데일리 베이스.</p>
+        <div class="price-row"><strong>21,000원</strong><button class="add" data-add="M01" aria-label="소프트 포커스 베이스 장바구니 담기">담기</button></div></div>
+      </article>
+<article class="card" data-card="M04">
+        <a class="preview" href="products/m04.html" data-select="M04" data-index="11" aria-label="시어 데이 립밤 상세 보기"><img class="product-photo" src="assets/m04.webp" alt="시어 데이 립밤 패키지" width="360" height="360" loading="lazy"></a>
+        <div class="card-info"><p class="card-meta">메이크업 / 립 · 남성용</p><h3><a href="products/m04.html" data-select="M04" data-index="11">시어 데이 립밤</a></h3><p class="tagline">컬러 없이 가볍게 바르는 립밤.</p>
+        <div class="price-row"><strong>12,000원</strong><button class="add" data-add="M04" aria-label="시어 데이 립밤 장바구니 담기">담기</button></div></div>
+      </article>
+{{cards}}
+    </div><p class="empty" id="empty" hidden>조건에 맞는 상품이 없어요. 검색어를 바꾸거나 필터를 조정해 주세요.</p>
+  </section>
+</main>
