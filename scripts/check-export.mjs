@@ -14,7 +14,7 @@ const allowed = [
   /^out\/_next\/static\/.+\.(?:js|css|woff2?|svg|png)$/,
   /^out\/(?:examples\/synthetic-notice\.png|icon\.svg|noto-sans-kr-OFL\.txt)$/,
   /^out\/(?:index|404|_not-found)\.html$/,
-  /^out\/(?:index|_not-found|__next\.__PAGE__|(?:_not-found\/)?__next\._tree|_not-found\/__next\._not-found\/__PAGE__)\.txt$/,
+  /^out\/(?:index|_not-found|__next\.__PAGE__|(?:_not-found\/)?__next\._tree|_not-found\/__next\._not-found[\/.]__PAGE__)\.txt$/,
 ];
 for (const f of files) {
   assert.ok(f.isFile());
