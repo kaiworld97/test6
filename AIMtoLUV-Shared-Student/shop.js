@@ -63,7 +63,7 @@ function updateCartStatus() {
 
 
 // 4일차 실습에서 false를 true로 바꿉니다. 최초 배포에서는 기록하지 않습니다.
-const TRAINING_ENABLED = false;
+const TRAINING_ENABLED = true;
 // 5일차에는 아래 track 함수에서 add_to_cart가 빠지는 이유를 찾습니다.
 const TRAINING_STARTER = true;
 function track(event, fields = {}) {
