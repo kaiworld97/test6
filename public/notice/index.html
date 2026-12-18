@@ -86,6 +86,8 @@ dl div{grid-template-columns:5.2em 1fr;gap:.38rem}
 [data-statistics] div { display:flex; gap:.65rem; flex-wrap:wrap; margin-top:.75rem; }
 [data-statistics] button { flex:1 1 10rem; padding:.55rem; background:white; color:#214c31; font-weight:650; border:1px solid #53755d; border-radius:.6rem; }
 [data-statistics] button[aria-pressed="true"] { color:white; background:#245237; }
+
+.policy-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.65rem;align-items:center}.policy-links a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:4px;font-weight:650;color:#214c31}
 </style>
 </head>
 <body>
@@ -130,6 +132,11 @@ dl div{grid-template-columns:5.2em 1fr;gap:.38rem}
             <button type="button" value="allow" aria-pressed="false">이용 통계 허용</button>
             <button type="button" value="deny" aria-pressed="false">이용 통계 끄기</button>
           </div>
+          <nav class="policy-links" aria-label="서비스 안내">
+            <a href="/notice/policy.html#terms">이용약관</a>
+            <a href="/notice/policy.html#privacy">개인정보 안내</a>
+            <a href="/notice/contact.html">문의하기</a>
+          </nav>
         </footer>
 <script src="/notice/consent.js" defer></script>
 <script>

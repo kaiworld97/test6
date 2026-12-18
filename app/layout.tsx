@@ -20,6 +20,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <button type="button" value="allow" aria-pressed="false">이용 통계 허용</button>
             <button type="button" value="deny" aria-pressed="false">이용 통계 끄기</button>
           </div>
+          <nav className="policy-links" aria-label="서비스 안내">
+            <a href="/notice/policy.html#terms">이용약관</a>
+            <a href="/notice/policy.html#privacy">개인정보 안내</a>
+            <a href="/notice/contact.html">문의하기</a>
+          </nav>
         </footer>
         <Script src="/notice/consent.js" strategy="afterInteractive" />
       </body>

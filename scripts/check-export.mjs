@@ -10,12 +10,12 @@ assert.equal(hash("out/examples/synthetic-notice.png"), documents[0].image.sha25
 assert.ok(statSync("out/index.html").size > 0);
 assert.ok(statSync("out/_next/static").isDirectory());
 const files = readdirSync("out", { recursive: true, withFileTypes: true }).filter(f => !f.isDirectory());
-const noticeFiles = ["notice/index.html", "notice/class.webp", "notice/consent.js"];
+const noticeFiles = ["notice/index.html", "notice/class.webp", "notice/consent.js", "notice/policy.html", "notice/contact.html"];
 for (const file of noticeFiles) {
   assert.equal(hash(join("out", file)), hash(join("public", file)), "Landing asset mismatch: " + file);
 }
 const allowed = [
-  /^out\/notice\/(?:index\.html|class\.webp|consent\.js)$/,
+  /^out\/notice\/(?:index\.html|class\.webp|consent\.js|policy\.html|contact\.html)$/,
   /^out\/_next\/static\/.+\.(?:js|css|woff2?|svg|png)$/,
   /^out\/(?:examples\/synthetic-notice\.png|icon\.svg|noto-sans-kr-OFL\.txt)$/,
   /^out\/(?:index|404|_not-found)\.html$/,

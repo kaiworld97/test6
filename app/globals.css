@@ -38,3 +38,5 @@ strong { font-weight: 720; }
 [data-statistics] div { display:flex; gap:.65rem; flex-wrap:wrap; margin-top:.75rem; }
 [data-statistics] button { flex:1 1 10rem; padding:.55rem; background:white; color:#214c31; font-weight:650; border:1px solid #53755d; border-radius:.6rem; }
 [data-statistics] button[aria-pressed="true"] { color:white; background:#245237; }
+
+.policy-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.65rem;align-items:center}.policy-links a{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:4px;font-weight:650;color:#214c31}
