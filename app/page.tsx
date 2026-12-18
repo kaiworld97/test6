@@ -68,5 +68,12 @@ function Screen({ view, send }: ReturnType<typeof useSession>) {
 
 export default function Page() {
   const session = useSession();
+  const { send } = session;
+  useEffect(() => {
+    if (window.location.hash !== "#practice") return;
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, "", pathname + search);
+    choose(send, "practice");
+  }, [send]);
   return <Shell screen={session.view.screen}><Screen {...session} /></Shell>;
 }

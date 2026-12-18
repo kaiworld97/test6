@@ -9,23 +9,19 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// 운영 주소에서만 GTM을 불러와요. 로컬 개발과 브라우저 시험에서는 외부 요청이 없어요.
-const gtm = `if (location.hostname === "easy-life-mini2.vercel.app") {
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PZ2SCVFL";
-  document.head.appendChild(s);
-}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
       <body>
         {children}
-        <Script id="gtm" strategy="afterInteractive">{gtm}</Script>
+        <footer data-statistics="" aria-label="이용 통계 설정">
+          <p>동의하면 페이지 방문과 연습 진행 단계만 Google Analytics에 보내요. 입력한 글, 사진, 해설 내용은 보내지 않아요.</p>
+          <div>
+            <button type="button" value="allow" aria-pressed="false">이용 통계 허용</button>
+            <button type="button" value="deny" aria-pressed="false">이용 통계 끄기</button>
+          </div>
+        </footer>
+        <Script src="/notice/consent.js" strategy="afterInteractive" />
       </body>
     </html>
   );

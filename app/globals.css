@@ -33,3 +33,8 @@ a { display: inline-flex; align-items: center; color: var(--dark); text-underlin
 svg { flex-shrink: 0; }
 strong { font-weight: 720; }
 @media (max-width: 355px) { h1 { font-size: 1.35rem; } }
+
+[data-statistics] { width:90%; max-width:600px; margin:2rem auto 0; border-top:1px solid #cbd7cc; padding:1rem 0 2rem; font-size:1rem; color:#405749; }
+[data-statistics] div { display:flex; gap:.65rem; flex-wrap:wrap; margin-top:.75rem; }
+[data-statistics] button { flex:1 1 10rem; padding:.55rem; background:white; color:#214c31; font-weight:650; border:1px solid #53755d; border-radius:.6rem; }
+[data-statistics] button[aria-pressed="true"] { color:white; background:#245237; }

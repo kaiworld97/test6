@@ -81,6 +81,11 @@ dl div{grid-template-columns:5.2em 1fr;gap:.38rem}
 }
 @media(max-width:380px){.hero{padding-top:1rem;gap:.8rem}.primary{font-size:1.1rem;padding:.8rem .5rem}.copy p{font-size:1rem}dl div{display:block}.brand{font-size:1.16rem}}
 @media(forced-colors:active){.primary{border:2px solid}}
+
+[data-statistics] { width:90%; max-width:600px; margin:2rem auto 0; border-top:1px solid #cbd7cc; padding:1rem 0 2rem; font-size:1rem; color:#405749; }
+[data-statistics] div { display:flex; gap:.65rem; flex-wrap:wrap; margin-top:.75rem; }
+[data-statistics] button { flex:1 1 10rem; padding:.55rem; background:white; color:#214c31; font-weight:650; border:1px solid #53755d; border-radius:.6rem; }
+[data-statistics] button[aria-pressed="true"] { color:white; background:#245237; }
 </style>
 </head>
 <body>
@@ -93,7 +98,7 @@ dl div{grid-template-columns:5.2em 1fr;gap:.38rem}
 <h1 id="intro" tabindex="-1">주민센터 안내문,<br><em>뭘 챙겨</em> 가야 하죠?</h1>
 <p>신청 기한과 준비물을 쉬운 말로 알려드려요.<br>아래 버튼을 누르면 ‘생활문해 교실’ 안내문을 바로 읽어 볼 수 있어요.</p>
 </div>
-<figure><img width="1092" height="735" alt="생활문해 교실 안내문을 휴대폰으로 읽는 모습. 이 예제의 준비물은 신분증입니다." src="./class.webp"></figure>
+<figure><img width="1092" height="735" alt="생활문해 교실 안내문을 휴대폰으로 읽는 모습. 이 예제의 준비물은 신분증입니다." src="/notice/class.webp"></figure>
 <div class="action"><a class="primary" href="#read">연습 안내문 읽어 보기</a><p class="small">가상 예시로 연습해요. 사진은 필요 없어요.</p></div>
 </div>
 <div class="instructions"><h2>이렇게 읽어 보세요</h2>
@@ -116,9 +121,17 @@ dl div{grid-template-columns:5.2em 1fr;gap:.38rem}
 </details>
 <details id="words"><summary>어려운 말 더 알아보기</summary><p><strong>참가 신청</strong>은 “저도 이 수업을 듣고 싶어요”라고 미리 알리는 일이에요.</p><p><strong>신분증</strong>은 내가 누구인지 확인할 수 있는 증명이에요. 주민등록증이 한 가지 예예요.</p></details>
 <a class="primary" href="#home">다 읽었어요</a>
-<a class="more" href="https://easy-life-mini2.vercel.app/#practice">다른 연습 안내문 보기</a>
+<a class="more" href="/#practice">다른 연습 안내문 보기</a>
 </section>
 </main>
+<footer data-statistics="" aria-label="이용 통계 설정">
+          <p>동의하면 페이지 방문과 연습 진행 단계만 Google Analytics에 보내요. 입력한 글, 사진, 해설 내용은 보내지 않아요.</p>
+          <div>
+            <button type="button" value="allow" aria-pressed="false">이용 통계 허용</button>
+            <button type="button" value="deny" aria-pressed="false">이용 통계 끄기</button>
+          </div>
+        </footer>
+<script src="/notice/consent.js" defer></script>
 <script>
 const home=document.querySelector('#home'),read=document.querySelector('#read'),size=document.querySelector('#size');
 function showPage(){
