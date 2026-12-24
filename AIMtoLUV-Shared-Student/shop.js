@@ -87,7 +87,7 @@ function track(event, fields = {}) {
   }
   window.dataLayer = window.dataLayer || [];
   if (fields.ecommerce) window.dataLayer.push({ecommerce:null});
-  if (!(TRAINING_STARTER && event === "add_to_cart")) window.dataLayer.push({event, ...fields});
+  window.dataLayer.push({event, ...fields});
 }
 
 function item(product, quantity = 1, index) {
