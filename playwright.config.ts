@@ -9,7 +9,7 @@ const port = dev ? 3101 : 4173;
 const baseURL = live || "http://127.0.0.1:" + port;
 export default defineConfig({
   testDir: "e2e",
-  ...(live ? { testMatch: ["demo.spec.ts", "safety.spec.ts"] } : {}),
+  ...(live ? { testMatch: ["demo.spec.ts", "notice.spec.ts", "safety.spec.ts", "reading.spec.ts"] } : {}),
   timeout: 45000,
   retries: 0,
   workers: 3,

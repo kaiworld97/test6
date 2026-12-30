@@ -1,4 +1,4 @@
-export function Icon({ name }: { name: "book" | "photo" | "text" | "next" | "help" | "check" | "shield" | "back" }) {
+export function Icon({ name }: { name: "book" | "photo" | "text" | "next" | "help" | "check" | "shield" | "back" | "sound" | "card" }) {
   const paths = {
     book: "M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
     photo: "M3 7h4l1.7-3h6.6L17 7h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
@@ -8,6 +8,8 @@ export function Icon({ name }: { name: "book" | "photo" | "text" | "next" | "hel
     help: "M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1",
     check: "m4 12 5 5L20 6",
     shield: "M12 2Q8 5 4 5v6q0 7 8 11 8-4 8-11V5q-4 0-8-3ZM8.5 12l2.5 2.5 5-5",
+    sound: "M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12",
+    card: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 10h10M7 14h6",
   };
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"
     stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>;

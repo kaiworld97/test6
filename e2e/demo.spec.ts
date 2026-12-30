@@ -1,14 +1,11 @@
 import { test, expect } from "@playwright/test";
 import { results } from "../fixtures/expected-results.json";
 import { documents } from "../fixtures/documents.json";
-import { button, click, example, finish, heading, noResult, open, submit } from "./steps";
+import { click, example, finish, heading, more, noResult, open, submit } from "./steps";
 
-test("practice error shortcut resets consent, three stages and one recovery", async ({ page }) => {
+test("three stages and one recovery from transient failure", async ({ page }) => {
   await open(page);
-  await example(page);
-  await click(page, "1. 연습 자료 확인하기");
-  await click(page, "연결 오류 체험하기");
-  await expect(page.getByLabel("연습용 예제")).toHaveValue("TRANSIENT_FAILURE");
+  await example(page, "인터넷이 잠깐 끊겼을 때");
   await submit(page);
   const progressing = page.getByRole("status");
   await expect(progressing).toContainText("1/3 입력 확인 중");
@@ -23,6 +20,7 @@ test("practice error shortcut resets consent, three stages and one recovery", as
   await page.clock.fastForward(2600);
   const summary = page.getByRole("region", { name: "세 줄 요약" });
   await expect(summary.locator("p")).toHaveText(["65세 이상 지역 주민", "2026년 12월 10일까지", "신분증을 가지고 주민센터에 방문"]);
+  await expect(summary.getByText("가상 날짜", { exact: true })).toBeVisible();
 });
 
 test("copy only generic questions, clear toast and offer manual fallback", async ({ page }) => {
@@ -37,6 +35,7 @@ test("copy only generic questions, clear toast and offer manual fallback", async
   await example(page);
   await submit(page);
   await page.clock.fastForward(2600);
+  await more(page);
   await click(page, "기관에 물어볼 질문 복사하기");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "누가 대상인가요?\n정확한 마감일은 언제인가요?\n무엇을 준비하고 어디로 가야 하나요?");
@@ -56,7 +55,7 @@ test("TC-01/03/06 presentation with real time, four answers, deadline and date h
   page.on("pageerror", e => errors.push(e.message));
   await open(page, false);
   const practiceLabel = page.getByRole("banner").getByText("연습용", { exact: true });
-  await expect(practiceLabel).toBeVisible();
+  await expect(practiceLabel).toHaveCount(0);
   const capture = async (name: string) => {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: info.outputPath(name + ".png"), fullPage: true });
@@ -64,33 +63,32 @@ test("TC-01/03/06 presentation with real time, four answers, deadline and date h
   console.log("Browser", page.context().browser()?.version());
   await capture("home");
   await example(page);
+  await expect(practiceLabel).toBeVisible();
   await capture("input");
-  await expect(button(page, "2. 안내문 확인하기")).toBeDisabled();
-  await click(page, "1. 연습 자료 확인하기");
   const start = Date.now();
-  await click(page, "2. 안내문 확인하기");
+  await submit(page);
   await expect(heading(page, "안내문을 확인하고 있어요")).toBeFocused({ timeout: 1000 });
   const duration = Date.now() - start;
   console.log("Processing visible after", duration, "ms");
   expect(duration).toBeLessThanOrEqual(1000);
   await noResult(page);
   await capture("processing");
-  await expect(heading(page, "해설 예시가 준비됐어요")).toBeFocused();
+  await expect(heading(page, "쉽게 정리했어요")).toBeFocused();
   await expect(practiceLabel).toBeVisible();
   await capture("ready");
   for (const [key, value] of Object.entries(results["SYN-01"].fields)) {
     await page.getByRole("button").filter({ hasText: value.text }).click();
-    await expect(heading(page, "원문을 확인해 보세요")).toBeFocused();
+    await expect(heading(page, "안내문에서 찾은 곳이에요")).toBeFocused();
     await expect(page.locator("mark")).toHaveText(value.evidence);
     await expect(page.locator("section p")).toHaveText(documents[0].source.replaceAll("\n", " "));
     if (key === "deadline") await capture("deadline");
-    await click(page, "해설로 돌아가기");
+    await click(page, "정리한 내용으로 돌아가기");
   }
   await click(page, "안내문 확인 마치기");
   await click(page, "이전 화면으로 돌아가기");
-  await expect(heading(page, "해설 예시가 준비됐어요")).toBeFocused();
+  await expect(heading(page, "쉽게 정리했어요")).toBeFocused();
   await finish(page);
-  await example(page, "모호한 날짜");
+  await example(page, "날짜가 분명하지 않은 안내");
   await submit(page);
   await expect(heading(page, "날짜를 확정하기 어려워요.")).toBeFocused();
   await noResult(page);

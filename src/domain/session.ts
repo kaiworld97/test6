@@ -31,7 +31,7 @@ type Session = { id: string; start: number; activity: number };
 export type State = { view: View; session?: Session };
 export const home: State = { view: { screen: "HOME" } };
 export type Action =
-  | { type: "SELECT"; method: Method; revision: string; sessionId: string }
+  | { type: "SELECT"; method: Method; revision: string; sessionId: string; interrupted?: boolean }
   | { type: "EDIT"; text: string; revision: string }
   | { type: "EXAMPLE"; scenario: Scenario; revision: string }
   | { type: "PHOTO"; file: File; revision: string }
@@ -89,7 +89,11 @@ function transition(view: View, session: Session | undefined, action: Action, no
     }
     return view;
   }
-  if (action.type === "SELECT") return { screen: "INPUT", input: draft(action.method, action.revision) };
+  if (action.type === "SELECT") {
+    const input = draft(action.method, action.revision);
+    if (action.interrupted) input.interrupted = true;
+    return { screen: "INPUT", input };
+  }
   if (!session) return view;
   if (view.screen === "ERROR_RETRYABLE" && action.type === "RETRY") {
     const a = view.attempt;

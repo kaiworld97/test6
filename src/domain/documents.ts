@@ -3,18 +3,25 @@ import config from "../../fixtures/scenarios.json";
 
 export type Fixture = "SYN-01" | "SYN-02" | "SYN-03";
 export const labels = {
-  NORMAL: "정상 안내문",
-  AMBIGUOUS_DATE: "모호한 날짜",
-  RISK: "위험 안내",
-  TRANSIENT_FAILURE: "연결 실패 후 복구",
-  FAIL_TWICE: "연결 실패 두 번",
-  TIMEOUT: "시간 초과",
-  LATE_AFTER_CANCEL: "취소 뒤 늦은 응답",
-  MISMATCH: "원문과 해설 불일치",
-  PENDING: "승인 대기",
+  NORMAL: "생활문해 교실 신청 안내",
+  AMBIGUOUS_DATE: "날짜가 분명하지 않은 안내",
+  RISK: "계좌·인증 정보를 묻는 의심 안내",
+  TRANSIENT_FAILURE: "인터넷이 잠깐 끊겼을 때",
+  FAIL_TWICE: "인터넷이 두 번 끊겼을 때",
+  TIMEOUT: "확인이 너무 오래 걸릴 때",
+  LATE_AFTER_CANCEL: "확인을 중간에 멈출 때",
+  MISMATCH: "정리한 내용이 안내문과 다를 때",
+  PENDING: "확인이 끝나지 않았을 때",
   UNKNOWN: "등록되지 않은 안내문",
 };
 export type Scenario = keyof typeof labels;
+/** Everyday examples shown first; the rest are failure drills kept behind a disclosure. */
+export const mainScenarios = {
+  NORMAL: "누가, 언제까지, 무엇을 해야 하는지 찾아봐요.",
+  AMBIGUOUS_DATE: "마감일을 알 수 없을 때 어떻게 하는지 봐요.",
+  RISK: "위험한 안내를 구별하는 연습이에요.",
+} satisfies Partial<Record<Scenario, string>>;
+export const isMainScenario = (scenario: Scenario): scenario is keyof typeof mainScenarios => scenario in mainScenarios;
 export type Method = "practice" | "text" | "photo";
 export const fields = { purpose: "목적", audience: "대상", deadline: "기한", action: "해야 할 일" };
 export type Field = keyof typeof fields;
@@ -57,6 +64,7 @@ export type Draft = {
   photo?: File;
   checking?: boolean;
   matchedPhoto?: boolean;
+  interrupted?: boolean;
   consent: boolean;
   revision: string;
 };

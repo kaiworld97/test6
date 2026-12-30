@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { button, click, example, finish, heading, open, submit } from "./steps";
+import { button, click, example, finish, heading, more, open, openPhoto, openText, radio, submit } from "./steps";
 
 async function metrics(page: Page) {
   return page.evaluate(async () => {
     await document.fonts.ready;
-    const controls = Array.from(document.querySelectorAll<HTMLElement>("button, a, select, textarea, summary"));
+    const controls = Array.from(document.querySelectorAll<HTMLElement>("button, a, select, textarea, summary")).filter(el => el.offsetHeight > 0);
     function luminance(color: string) {
       const [r, g, b] = (color.match(/\d+/g) ?? []).slice(0, 3).map(n => {
         const v = Number(n) / 255;
@@ -30,7 +30,7 @@ async function metrics(page: Page) {
       ).map(el => el.tagName + "." + el.className),
       touch: Math.min(...controls.map(el => el.offsetHeight)),
       body: Math.min(parseFloat(getComputedStyle(document.body).fontSize),
-        ...Array.from(document.querySelectorAll("main p")).map(p => parseFloat(getComputedStyle(p).fontSize))),
+        ...Array.from(document.querySelectorAll("main p")).filter(p => (p as HTMLElement).offsetHeight > 0).map(p => parseFloat(getComputedStyle(p).fontSize))),
       ratio: Math.min(...ratios),
     };
   });
@@ -60,14 +60,16 @@ for (const [width, zoom] of [[320, 1], [375, 1], [390, 1], [768, 1], [640, 2]]) 
     await expect(page.getByRole("status")).toHaveAttribute("aria-live", "polite");
     values.push(await measure("processing"));
     await page.clock.fastForward(2600);
-    await expect(heading(page, "해설 예시가 준비됐어요")).toBeFocused();
+    await expect(heading(page, "쉽게 정리했어요")).toBeFocused();
     values.push(await measure("result"));
+    await more(page);
+    values.push(await measure("result-more"));
     await page.getByRole("button", { name: /^기한/ }).click();
     values.push(await measure("evidence"));
     await click(page, "안내문 확인 마치기");
     values.push(await measure("finish"));
     await click(page, "처음으로 돌아가기");
-    await example(page, "모호한 날짜");
+    await example(page, "날짜가 분명하지 않은 안내");
     await submit(page);
     await page.clock.fastForward(2600);
     await expect(page.locator("main").getByRole("alert")).toContainText("날짜");
@@ -75,16 +77,17 @@ for (const [width, zoom] of [[320, 1], [375, 1], [390, 1], [768, 1], [640, 2]]) 
     await click(page, "공식 기관 확인 방법");
     values.push(await measure("help"));
     await finish(page);
-    await example(page, "연결 실패 후 복구");
+    await example(page, "인터넷이 잠깐 끊겼을 때");
     await submit(page);
     await page.clock.fastForward(2600);
-    await expect(page.locator("main").getByRole("alert")).toContainText("연습용 오류");
+    await expect(page.locator("main").getByRole("alert")).toContainText("연결 문제 (연습)");
     values.push(await measure("retry"));
     await click(page, "다른 방법으로 확인하기");
     values.push(await measure("text"));
-    await click(page, "1. 연습 자료 확인하기");
+    await submit(page);
     values.push(await measure("error"));
-    await click(page, "사진 다시 선택하기");
+    await click(page, "처음으로 돌아가기");
+    await openPhoto(page);
     values.push(await measure("photo"));
     console.log(JSON.stringify({
       width, zoom, screens: values.length,
@@ -98,16 +101,18 @@ test("TC-10 keyboard Tab, Enter, Space, focus and return", async ({ page }) => {
   await open(page);
   const press = async (...keys: string[]) => { for (const key of keys) await page.keyboard.press(key); };
   await press("Tab");
-  await expect(button(page, "연습용 안내문 보기")).toBeFocused();
+  await expect(page.getByRole("button", { name: /^사진으로 확인하기/ })).toBeFocused();
+  await press("Tab", "Tab", "Enter", "Tab");
+  await expect(button(page, "연습 시작하기")).toBeFocused();
   await press("Enter", "Tab");
-  await expect(page.getByLabel("연습용 예제")).toBeFocused();
-  await press("Tab", "Space", "Tab");
-  await expect(button(page, "2. 안내문 확인하기")).toBeFocused();
+  await expect(radio(page, "생활문해 교실 신청 안내")).toBeFocused();
+  await press("Tab", "Tab");
+  await expect(button(page, "이 안내문으로 확인하기")).toBeFocused();
   await press("Enter");
   await expect(page.getByRole("status")).toBeVisible();
   await page.clock.fastForward(2600);
   for (let index = 0; index < 4; index++) {
-    await expect(heading(page, "해설 예시가 준비됐어요")).toBeFocused();
+    await expect(heading(page, "쉽게 정리했어요")).toBeFocused();
     for (let i = 0; i <= index; i++) await press("Tab");
     await press("Enter");
     await expect(page.locator("mark")).toBeVisible();
@@ -131,19 +136,27 @@ test("TC-10 axe WCAG A/AA checks for both presentation scenarios and E1", async 
   await example(page);
   await audit();
   await submit(page);
-  await expect(heading(page, "해설 예시가 준비됐어요")).toBeFocused();
+  await expect(heading(page, "쉽게 정리했어요")).toBeFocused();
+  await audit();
+  await more(page);
   await audit();
   await page.getByRole("button", { name: /^기한/ }).click();
   await audit();
   await finish(page);
-  await example(page, "모호한 날짜");
+  await example(page, "날짜가 분명하지 않은 안내");
   await submit(page);
   await expect(heading(page, "날짜를 확정하기 어려워요.")).toBeFocused();
   await audit();
   await click(page, "공식 기관 확인 방법");
   await audit();
   await finish(page);
-  await click(page, "글자로 확인하기");
-  await click(page, "1. 연습 자료 확인하기");
+  await openText(page);
+  await submit(page);
+  await audit();
+  await click(page, "처음으로 돌아가기");
+  await openPhoto(page);
+  await audit();
+  await click(page, "처음으로 돌아가기");
+  await openPhoto(page);
   await audit();
 });

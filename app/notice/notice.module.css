@@ -1,0 +1,147 @@
+.landing {
+  --cream: #fcf9f1;
+  --navy: #111d2e;
+  --leaf: #216039;
+  --detail: #425747;
+  --inset: clamp(1.15rem, 4.5vw, 3.7rem);
+  min-height: 100svh;
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.header {
+  border-bottom: 1px solid #e5dfd1;
+  padding-inline: var(--inset);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  max-width: 1160px;
+  min-height: 76px;
+  margin-inline: auto;
+  font-size: 1.3rem;
+  font-weight: 820;
+  letter-spacing: -.065em;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.7rem, 5vw, 4.3rem);
+  max-width: calc(1160px + 2 * var(--inset));
+  margin-inline: auto;
+  padding: clamp(2.4rem, 5.6vw, 5rem) var(--inset);
+}
+
+.eyebrow {
+  margin-bottom: .85rem;
+  color: var(--leaf);
+  font-weight: 750;
+}
+
+.intro h1 {
+  font-size: clamp(2.15rem, 5.15vw, 3.65rem);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: -.062em;
+}
+
+.intro h1 > span {
+  display: block;
+}
+
+.phrase {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.description {
+  max-width: 25em;
+  margin-top: 1.15rem;
+  color: var(--detail);
+  font-size: clamp(1rem, 2.25vw, 1.24rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.description strong {
+  color: var(--leaf);
+}
+
+.actions {
+  margin-top: 1.7rem;
+}
+
+.cta {
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 60px;
+  padding: .65rem 1.25rem;
+  border-radius: 12px;
+  background: var(--leaf);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 760;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: #164a2a;
+}
+
+.note {
+  margin-top: .6rem;
+  color: var(--detail);
+}
+
+.photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 454 / 542;
+  border-radius: 22px;
+  background: #e7dccb;
+}
+
+.photo img {
+  /* Frame the photograph on the right side of the supplied campaign artwork. */
+  position: absolute;
+  top: -89.1%;
+  right: 0;
+  width: 225.55%;
+  height: auto;
+  max-width: none;
+}
+
+@media (max-width: 700px) {
+  .brand {
+    min-height: 66px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.55rem;
+    max-width: 540px;
+    padding-block: 1.7rem 2rem;
+  }
+
+  .actions {
+    margin-top: 1.25rem;
+  }
+
+  .cta {
+    width: 100%;
+  }
+
+  .photo {
+    aspect-ratio: 454 / 450;
+    border-radius: 16px;
+  }
+
+  .photo img {
+    top: -107.33%;
+  }
+}
